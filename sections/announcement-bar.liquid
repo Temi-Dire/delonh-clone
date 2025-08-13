@@ -1,0 +1,26 @@
+<section class="announcement-bar" style="padding-top: 2px; padding-bottom: 2px">
+    <p>Welcome Home. Stay A while</p>
+</section>
+
+<style>
+    .announcement-bar {
+        background-color: {{ section.settings.background }};
+        display: flex;
+        justify-content: center
+    }
+</style>
+
+{% schema %}
+{
+    "name": "Announcement Bar",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#D9D9D9"
+        }
+    ]
+}
+{% endschema %}
+

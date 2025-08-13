@@ -1,0 +1,89 @@
+<header class="header" style="padding: 10px 60px">
+    <div class="menu-icon" onclick="openMenu()">
+        <div style="width: 20px; height: 3px; background-color: black;"></div>
+        <div style="width: 20px; height: 3px; background-color: black;"></div>
+        <div style="width: 20px; height: 3px; background-color: black;"></div>
+    </div>
+
+    <h1>SAINT ALEXANDER</h1>
+
+    <div style="display: flex; gap: 20px">
+        <a href="/"><img src="{{ 'profile-icon.svg' | asset_url }}" width="30" height="30" alt="Profile"></a>
+        <a href="/"><img src="{{ 'cart-icon.svg' | asset_url }}" width="30" height="30" alt="Cart"></a>
+    </div>
+</header>
+
+<!-- Navigation menu -->
+<div id="sideMenu">
+    <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">×</a>
+    <form action="/search" class="search-nav">
+        <div style="border-bottom: 1px solid #000000; width: 100%; display: flex; ">
+            <input type="text" placeholder="EMAIL ADDRESS" style="flex-grow: 1;">
+            <button>SIGN UP</button>
+        </div>
+    </form>
+    <ul style="list-style: none; padding: 0;">
+        {% for link in linklists['main-menu'].links %}
+            <li style="text-transform: uppercase;">{{link.title | link_to: link.url}}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<style>
+    .header {
+        background-color: #FFFFFFF;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        cursor: pointer;
+    }
+
+    /* Side menu styles */
+    #sideMenu {
+    height: 100vh;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(128, 128, 128, 0.5); /* semi-transparent gray */
+    backdrop-filter: blur(8px); /* blur effect */
+    -webkit-backdrop-filter: blur(8px); /* Safari support */
+    overflow-x: hidden;
+    transition: 0.3s ease;
+    padding-top: 60px;
+    z-index: 1000;
+    }
+
+    #sideMenu a {
+        padding: 10px 30px;
+        text-decoration: none;
+        font-size: 14px;
+        color: white;
+        display: block;
+        transition: 0.2s;
+    }
+
+    #sideMenu a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    #sideMenu .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        font-size: 36px;
+        text-decoration: none;
+    }
+
+    .search-nav {
+        margin-top: 40px;
+        padding: 0 30px;
+    }
+</style>
+

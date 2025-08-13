@@ -1,0 +1,32 @@
+<section>
+    <div style="position: fixed; top: 0; width: 100%">{% render "header" %}</div>
+    {% comment %} {% section "announcement-bar" %} {% endcomment %}
+    <img 
+        src="//www.saintalexanderclo.com/cdn/shop/files/iphone_29281b4c-7649-4bb7-9c53-3eeea475fc14.png?v=1754586972&width=3840" 
+        width="1020" 
+        height="1080" 
+        alt="Banner"
+        srcset="//www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=375 375w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=550 550w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=750 750w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=1100 1100w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=1500 1500w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=1780 1780w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=2000 2000w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=3000 3000w, //www.saintalexanderclo.com/cdn/shop/files/Web_Image.png?v=1754586395&width=3840 3840w"
+        class="banner-img">
+</section>
+
+<style>
+     .banner-img {
+        width: 100%;
+        height: 90vh;
+        object-fit: cover;
+        display: block;
+    }
+</style>
+
+{% schema %}
+{
+    "name": "Banner",
+    "settings": [
+
+    ],
+    "presets": [
+        {"name": "banner"}
+    ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+<html>
+    <head>
+        {{content_for_header}}
+        {{ 'theme.css' |  asset_url | stylesheet_tag }}
+    </head>
+    <body>
+        <main id="main" role="main">
+            {{content_for_layout}}
+        </main>
+        {% section "footer" %}
+    </body>
+</html>
+
+<script>
+    function openMenu() {
+        document.getElementById("sideMenu").style.width = "450px";
+        document.body.style.overflow = "hidden"; // disable scroll
+    }
+
+    function closeMenu() {
+        document.getElementById("sideMenu").style.width = "0";
+        document.body.style.overflow = "auto"; // enable scroll
+    }
+</script>
